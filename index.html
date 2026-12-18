@@ -29,28 +29,28 @@ footer{border-top:1px solid var(--line);margin:46px 0 0;padding:24px 0 36px;colo
 @media(max-width:610px){#grid{grid-template-columns:1fr}.hero{padding:36px 0 28px}h1{font-size:10.1vw}.scope{height:38%;width:42%;top:3%}.mono{font-size:10px}.filters button{font-size:12px;padding:9px 10px}.copy h2{font-size:22px}.art{height:174px}.bar button span{display:none}.bar select{max-width:66vw}.controls{margin-bottom:16px}.filters{gap:5px}.filters button:last-child{font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Animations des labos au survol */
-.art [class*="a-"]{transform-box:fill-box;transform-origin:center}
-.art .a-stir{transform-box:view-box;transform-origin:183px 128px}.art .a-fire,.art .a-core{transform-origin:50% 100%}.art .a-bar{transform-origin:0 50%}.art .a-fillup{transform-origin:50% 100%}.art .a-swirl{opacity:0}.art .a-new{opacity:0}
-article:hover .a-stir,article:focus-within .a-stir{animation:stir 1.6s linear infinite}
-article:hover .a-surf,article:focus-within .a-surf{animation:surf 1.6s ease-in-out infinite}
-article:hover .a-swirl,article:focus-within .a-swirl{animation:swirl 1.6s linear infinite}
-article:hover .a-swirl ellipse,article:focus-within .a-swirl ellipse{animation:spin 1.6s linear infinite}
-article:hover .a-bub,article:focus-within .a-bub{animation:bub 1.5s ease-in infinite}
-article:hover .a-glow,article:focus-within .a-glow{animation:glow 1.1s ease-in-out infinite}
-article:hover .a-fire,article:focus-within .a-fire{animation:flame 1s ease-in-out infinite}
-article:hover .a-core,article:focus-within .a-core{animation:core .7s ease-in-out infinite}
-article:hover .a-spark,article:focus-within .a-spark{animation:spark 1s ease-out infinite}
-article:hover .a-ember,article:focus-within .a-ember{animation:ember 1.35s ease-out infinite}
-article:hover .a-hot,article:focus-within .a-hot{animation:hot 1.4s ease-in-out infinite}
-article:hover .a-line,article:focus-within .a-line{animation:line 1.2s ease-in-out infinite}
-article:hover .a-bar,article:focus-within .a-bar{animation:bar0 2.8s ease-out infinite}
-article:hover .a-b1,article:focus-within .a-b1{animation:bar1 2.8s ease-out infinite}
-article:hover .a-b2,article:focus-within .a-b2{animation:bar2 2.8s ease-out infinite}
-article:hover .a-b3,article:focus-within .a-b3{animation:bar3 2.8s ease-out infinite}
-article:hover .a-shell,article:focus-within .a-shell{animation:shell 2.8s ease-in-out infinite}
-article:hover .a-bolt,article:focus-within .a-bolt{animation:bolt .7s ease-in-out infinite alternate}
-article:hover .a-fillup,article:focus-within .a-fillup{animation:fillup 1.8s ease-in-out infinite}
-article:hover .a-bub:nth-child(2),article:focus-within .a-bub:nth-child(2){animation-delay:-.5s}article:hover .a-bub:nth-child(3),article:focus-within .a-bub:nth-child(3){animation-delay:-1s}
+:is(.art,.quick .mini) [class*="a-"]{transform-box:fill-box;transform-origin:center}
+:is(.art,.quick .mini) .a-stir{transform-box:view-box;transform-origin:183px 128px}:is(.art,.quick .mini) .a-fire,:is(.art,.quick .mini) .a-core{transform-origin:50% 100%}:is(.art,.quick .mini) .a-bar{transform-origin:0 50%}:is(.art,.quick .mini) .a-fillup{transform-origin:50% 100%}:is(.art,.quick .mini) .a-swirl{opacity:0}:is(.art,.quick .mini) .a-new{opacity:0}
+article:hover .a-stir,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-stir{animation:stir 1.6s linear infinite}
+article:hover .a-surf,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-surf{animation:surf 1.6s ease-in-out infinite}
+article:hover .a-swirl,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-swirl{animation:swirl 1.6s linear infinite}
+article:hover .a-swirl ellipse,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-swirl ellipse{animation:spin 1.6s linear infinite}
+article:hover .a-bub,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-bub{animation:bub 1.5s ease-in infinite}
+article:hover .a-glow,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-glow{animation:glow 1.1s ease-in-out infinite}
+article:hover .a-fire,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-fire{animation:flame 1s ease-in-out infinite}
+article:hover .a-core,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-core{animation:core .7s ease-in-out infinite}
+article:hover .a-spark,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-spark{animation:spark 1s ease-out infinite}
+article:hover .a-ember,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-ember{animation:ember 1.35s ease-out infinite}
+article:hover .a-hot,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-hot{animation:hot 1.4s ease-in-out infinite}
+article:hover .a-line,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-line{animation:line 1.2s ease-in-out infinite}
+article:hover .a-bar,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-bar{animation:bar0 2.8s ease-out infinite}
+article:hover .a-b1,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-b1{animation:bar1 2.8s ease-out infinite}
+article:hover .a-b2,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-b2{animation:bar2 2.8s ease-out infinite}
+article:hover .a-b3,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-b3{animation:bar3 2.8s ease-out infinite}
+article:hover .a-shell,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-shell{animation:shell 2.8s ease-in-out infinite}
+article:hover .a-bolt,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-bolt{animation:bolt .7s ease-in-out infinite alternate}
+article:hover .a-fillup,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-fillup{animation:fillup 1.8s ease-in-out infinite}
+article:hover .a-bub:nth-child(2),:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-bub:nth-child(2){animation-delay:-.5s}article:hover .a-bub:nth-child(3),:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-bub:nth-child(3){animation-delay:-1s}
 @keyframes stir{0.0%{transform:translate(0.0px,0.0px) rotate(0.0deg)}8.33%{transform:translate(-3.1px,2.0px) rotate(-0.6deg)}16.67%{transform:translate(-11.5px,3.5px) rotate(-2.2deg)}25.0%{transform:translate(-23.0px,4.0px) rotate(-4.5deg)}33.33%{transform:translate(-34.5px,3.5px) rotate(-6.7deg)}41.67%{transform:translate(-42.9px,2.0px) rotate(-8.4deg)}50.0%{transform:translate(-46.0px,0.0px) rotate(-9.0deg)}58.33%{transform:translate(-42.9px,-2.0px) rotate(-8.4deg)}66.67%{transform:translate(-34.5px,-3.5px) rotate(-6.8deg)}75.0%{transform:translate(-23.0px,-4.0px) rotate(-4.5deg)}83.33%{transform:translate(-11.5px,-3.5px) rotate(-2.2deg)}91.67%{transform:translate(-3.1px,-2.0px) rotate(-0.6deg)}100.0%{transform:translate(0.0px,-0.0px) rotate(0.0deg)}}
 @keyframes surf{0%,100%{transform:rotate(2deg) scaleY(1.15)}50%{transform:rotate(-2deg) scaleY(1.3)}}
 @keyframes swirl{0%,100%{opacity:1}}
@@ -72,13 +72,13 @@ article:hover .a-bub:nth-child(2),article:focus-within .a-bub:nth-child(2){anima
 @keyframes bar2{0%,36%{opacity:.12;transform:scaleX(1)}37%{opacity:1;transform:scaleX(.15)}46%,92%{opacity:1;transform:scaleX(1)}100%{opacity:.12;transform:scaleX(1)}}
 @keyframes bar3{0%,54%{opacity:.12;transform:scaleX(1)}55%{opacity:1;transform:scaleX(.15)}64%,92%{opacity:1;transform:scaleX(1)}100%{opacity:.12;transform:scaleX(1)}}
 /*@schemaArt*/
-.art .a-ruler,.art .a-pen{transform-box:view-box;transform-origin:0 0}
-article:hover .a-ruler,article:focus-within .a-ruler{animation:ruler 3.4s ease-in-out infinite}
-article:hover .a-pen,article:focus-within .a-pen{animation:pen 3.4s ease-in-out infinite}
-article:hover .a-d1,article:focus-within .a-d1{animation:d1 3.4s linear infinite}
-article:hover .a-d2,article:focus-within .a-d2{animation:d2 3.4s linear infinite}
-article:hover .a-d3,article:focus-within .a-d3{animation:d3 3.4s linear infinite}
-article:hover .a-lit,article:focus-within .a-lit{animation:lit 3.4s ease-in-out infinite}
+:is(.art,.quick .mini) .a-ruler,:is(.art,.quick .mini) .a-pen{transform-box:view-box;transform-origin:0 0}
+article:hover .a-ruler,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-ruler{animation:ruler 3.4s ease-in-out infinite}
+article:hover .a-pen,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-pen{animation:pen 3.4s ease-in-out infinite}
+article:hover .a-d1,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-d1{animation:d1 3.4s linear infinite}
+article:hover .a-d2,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-d2{animation:d2 3.4s linear infinite}
+article:hover .a-d3,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-d3{animation:d3 3.4s linear infinite}
+article:hover .a-lit,:is(article:focus-within,.quick a:is(:hover,:focus-visible,:active)) .a-lit{animation:lit 3.4s ease-in-out infinite}
 @keyframes ruler{0%{transform:translate(164px,60px) rotate(0deg);opacity:0}5%,33%{transform:translate(164px,60px) rotate(0deg);opacity:1}39%,60%{transform:translate(234px,94px) rotate(90deg);opacity:1}66%,93%{transform:translate(164px,132px) rotate(0deg);opacity:1}100%{transform:translate(164px,132px) rotate(0deg);opacity:0}}
 @keyframes pen{0%{transform:translate(96px,58px) rotate(0deg);opacity:0}6%{transform:translate(96px,58px) rotate(0deg);opacity:1}32%,38%{transform:translate(232px,58px) rotate(0deg)}40%{transform:translate(232px,58px) rotate(6deg)}58%,64%{transform:translate(232px,130px) rotate(6deg)}66%{transform:translate(232px,130px) rotate(-4deg)}92%{transform:translate(96px,130px) rotate(-4deg);opacity:1}100%{transform:translate(96px,130px) rotate(-4deg);opacity:0}}
 @keyframes d1{0%,6%{stroke-dashoffset:1}32%,100%{stroke-dashoffset:0}}
@@ -96,7 +96,7 @@ article:hover .a-clip,article:focus-within .a-clip{animation:clipup 1.8s ease-in
 @keyframes magfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
 @keyframes clipup{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px) rotate(-12deg)}}
 /*@/reseauArt*/
-@media(prefers-reduced-motion:reduce){.art *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){:is(.art,.quick .mini) *{animation:none!important}}
 
 .bar{padding:10px 2%;gap:8px}.bar #browse{background:var(--lime);color:#151811;border:0;padding:11px 16px}.bar #browse:hover{background:#ecff9d}.bar .flex{gap:7px}.bar #current{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar #progress{font:13px Consolas,monospace;color:#bbc1cb;white-space:nowrap;padding:0 5px}.bar button{min-height:40px}.bar button:hover{color:var(--lime)}
 #picker{background:#15171c;color:#fafaff;border:1px solid #393c43;border-radius:22px;width:min(710px,95vw);max-height:92dvh;padding:0;box-shadow:0 30px 90px #0009;overscroll-behavior:contain}
@@ -187,16 +187,18 @@ html[data-lab=light] #home{--surface:#fff;--bodyInk:#131b28}
 #intro p{font-size:17px;max-width:425px}
 .enter{display:inline-flex;align-items:center;gap:24px;margin-top:25px;background:var(--tone);color:#141a0c;font-weight:700;padding:15px 21px;border-radius:14px}
 .enter:hover{color:#141a0c;background:#e7ff89}
-.instrument{background:#12161c;border-radius:24px;border:1px solid #30383c;padding:21px;color:#f4f7fa;box-shadow:0 12px 35px #0001}
-.instrument .readout,.rangeLine,.sectionTitle,.catalogTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.instrument .readout{font:600 12px Consolas,monospace;letter-spacing:1.5px;color:#c2cbd0}
-#freqOut{font:600 20px Consolas,monospace;letter-spacing:-1px;color:var(--tone)}
-.screen{margin:18px 0;background:radial-gradient(ellipse,#2133217a,transparent 80%),#0a0f12;border:1px solid #343c3d;border-radius:14px;overflow:hidden}
-.screen svg{width:100%;height:auto;display:block}
-.rangeLine{font-weight:500;font-size:14px;color:#cfd6df;gap:16px}
-#freq{flex:1;min-width:50px;accent-color:var(--tone);cursor:pointer;background:transparent}
-#freq:focus-visible{outline:2px solid var(--tone)!important}
-.rangeLine button{color:#daff50;display:grid;place-items:center;padding:6px}
+.sectionTitle,.catalogTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.circuit{width:100%;display:block;mask-image:radial-gradient(ellipse,#000 45%,transparent 73%)}
+.pulse{stroke:#d9ff4c;stroke-width:3;stroke-dasharray:13 87;animation:currentFlow 2.9s linear infinite}
+.aura{filter:blur(14px);opacity:.55}
+.floating{transform:translateY(-22px);animation:levitate 4s ease-in-out infinite}
+@keyframes currentFlow{to{stroke-dashoffset:-100}}
+@keyframes levitate{50%{transform:translateY(-36px)}}
+.quick .mini>svg{transition:transform .4s}
+.quick a:is(:hover,:focus-visible,:active) .mini>svg{transform:scale(1.09)}
+#favLink:is(:hover,:focus-visible,:active) #starMini svg{animation:twinkle 1.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:rotate(0)}35%{transform:scale(1.25) rotate(-15deg);filter:drop-shadow(0 0 5px #daff5080)}65%{transform:scale(1.12) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.circuit *,.quick *{animation:none!important}.quick .mini>svg{transform:none!important}}
 .sectionTitle{margin-bottom:17px}
 .sectionTitle h2,.catalogTop h1{margin:0;letter-spacing:-.045em;font-size:27px}
 .sectionTitle a{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--lime);font-weight:600}
@@ -215,11 +217,11 @@ html[data-lab=light] #home{--surface:#fff;--bodyInk:#131b28}
 #catalogPage #grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 #home #about{scroll-margin-top:18px}
 @media(max-width:1030px){#intro{gap:4%}.quick a{padding:14px;gap:10px}.quick .mini{width:50px;height:50px}.quick strong{font-size:16px}}
-@media(max-width:880px){#intro{gap:24px;padding:38px 0}#intro h1{font-size:46px}#intro p{font-size:15px}.instrument{padding:14px}.quick{grid-template-columns:1fr 1fr}.quick a:last-child{grid-column:1/-1}#catalogPage #grid{grid-template-columns:repeat(2,minmax(0,1fr))}#home nav{gap:10px}#home .tools{gap:10px}.links a{padding:9px;font-size:14px}}
-@media(max-width:720px){#home nav{height:auto;flex-wrap:wrap;padding:15px 0 9px}.links{order:3;width:100%}.links a{padding:8px 13px}.instrument{max-width:510px;width:100%;margin:auto}#intro{grid-template-columns:1fr;padding:30px 0 34px;gap:28px}#intro h1{font-size:clamp(44px,10vw,59px)}#intro .release{margin-bottom:15px}.enter{margin-top:20px;padding:13px 17px}.sectionTitle h2{font-size:23px}.quick{grid-template-columns:1fr}.quick .mini{width:54px;height:54px}.catalogTop{margin:24px 0 16px;display:grid;grid-template-columns:1fr}.catalogTop .search{width:100%}.quick a{gap:16px}#home #aboutLink{margin:0}.instrument .readout{font-size:11px}.rangeLine{gap:10px}.screen{margin:12px 0}}
+@media(max-width:880px){#intro{gap:24px;padding:38px 0}#intro h1{font-size:46px}#intro p{font-size:15px}.quick{grid-template-columns:1fr 1fr}.quick a:last-child{grid-column:1/-1}#catalogPage #grid{grid-template-columns:repeat(2,minmax(0,1fr))}#home nav{gap:10px}#home .tools{gap:10px}.links a{padding:9px;font-size:14px}}
+@media(max-width:720px){#home nav{height:auto;flex-wrap:wrap;padding:15px 0 9px}.links{order:3;width:100%}.links a{padding:8px 13px}.circuit{max-width:460px;margin:-14px auto}#intro{grid-template-columns:1fr;padding:30px 0 34px;gap:28px}#intro h1{font-size:clamp(44px,10vw,59px)}#intro .release{margin-bottom:15px}.enter{margin-top:20px;padding:13px 17px}.sectionTitle h2{font-size:23px}.quick{grid-template-columns:1fr}.quick .mini{width:54px;height:54px}.catalogTop{margin:24px 0 16px;display:grid;grid-template-columns:1fr}.catalogTop .search{width:100%}.quick a{gap:16px}#home #aboutLink{margin:0}}
 @media(max-width:610px){#catalogPage #grid{grid-template-columns:1fr;margin-top:15px}.sectionTitle a{font-size:12px}.sectionTitle a svg{display:none}.sectionTitle h2{font-size:21px}#home .tools{gap:8px}}
 @media(max-width:365px){#home #settingsBtn{padding:8px;font-size:12px}#home .brand{font-size:20px}.sectionTitle{align-items:flex-start;flex-direction:column;gap:4px}}
-#intro .status{margin:0}#freq{width:0}#intro .enter svg{transform:rotate(45deg)}
+#intro .status{margin:0}#intro .enter svg{transform:rotate(45deg)}
 </style><style id="lightSheet" media="(prefers-color-scheme: light)">
 #settings{background:white}
 :root{color-scheme:light;--lime:#466500;--muted:#505c6b;--line:#dce1e8}
@@ -562,6 +564,7 @@ applyTheme();
 <div class="top"><h2 id="notesTitle">Notes de mise à jour</h2><button id="closeNotes" aria-label="Fermer les notes" autofocus><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
 <div id="history">
 <section><code>early 0.3.7</code><h3>Deux nouveaux labos : réseau et magnétisme</h3><p>Nouveau labo « Le chemin de l’électricité » : choisis une source (barrage, fil de l’eau, nucléaire, solaire, éolienne, toit) et suis le courant jusqu’à ton appareil. Règle la distance de chaque ligne et vois la tension, le courant, la section du câble, la chute de tension et la catégorie (TBT, BT, MT, HT, THT) selon les règles suisses.</p><p>Le labo « Magnétisme » est annoncé : il est encore en travaux.</p></section>
+<section><code>early 0.3.6</code><h3>Du courant sur l’accueil</h3><p>Des impulsions lumineuses parcourent le circuit autour de la puce VoltLab. Survole les accès rapides pour retrouver les animations des laboratoires et faire briller l’étoile des favoris.</p></section>
 <section><code>early 0.3.5</code><h3>Labo de schémas : moteur triphasé</h3><p>Nouveau : le moteur triphasé (M 3~) avec son circuit de puissance (réseau 3 × 400 V, disjoncteur-moteur, contacteur, relais thermique, câble triphasé dessiné en unifilaire) et son circuit de commande (bobine KM, poussoirs Marche et Arrêt, auto-maintien 13-14, contact 95-96). Écris « moteur » ou choisis l’exemple « Moteur 3~ ».</p></section>
 <section><code>early 0.3.4</code><h3>Un nouvel accueil pour VoltLab</h3><p>Fais varier la fréquence sur le mini-oscilloscope. Retrouve ton dernier labo, le dernier ajout et tes favoris dans les accès rapides. Le catalogue reste accessible dans Laboratoires.</p><p>L’éclair VoltLab apparaît dans les onglets et sert d’icône quand tu installes le site comme application.</p></section>
 <section><code>early 0.3.3</code><h3>Labo de schémas : 6 nouveaux éléments</h3><p>Nouveaux symboles : télérupteur, minuterie d’escalier, variateur, interrupteur crépusculaire (il allume la nuit, en mode sombre), sonnerie et ventilateur. La prise T13 a un symbole plus clair, le détecteur affiche « PIR », les catégories de symboles s’ouvrent et se ferment, et la barre du haut est mieux rangée avec plus d’exemples.</p><p><small>Retouche : symbole de la minuterie plus clair (bobine à retombée temporisée et contact temporisé, comme dans le classeur de cours).</small></p><p><small>Retouche : le poussoir a son symbole normalisé (contact comme un interrupteur, avec le bouton par-dessus).</small></p></section>
@@ -583,8 +586,24 @@ applyTheme();
 <main class="wrap"><section id="dashboard"><div id="intro"><div><div class="release"><span class="status"></span><button id="notesBtn" aria-label="Notes de mise à jour" aria-haspopup="dialog" aria-controls="notes" title="Notes de mise à jour"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg><span>Patch notes</span></button></div>
 <h1>Branche-toi sur<br><span>l’électro.</span></h1><p>Monte un circuit, change une valeur et observe ce qui se passe.</p>
 <a class="enter" href="#catalogue">Explorer les labos <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<div class="instrument"><div class="readout">OSCILLOSCOPE · 1 s <output id="freqOut" for="freq">2 Hz</output></div><div class="screen"><svg  viewBox="0 0 550 240" aria-hidden="true"><defs><pattern id="squares" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#ffffff23"/></pattern></defs><rect width="550" height="240" fill="url(#squares)"/><path d="M0 120H550M270 0V240" stroke="#c5d0ba66" stroke-dasharray="3 5"/><g id="wave" fill="none" stroke="#daff50"></g></svg></div>
-<div class="rangeLine"><label for="freq">Fréquence</label><input type="range" min="1" max="5" value="2" id="freq"><button id="resetFreq" aria-label="Revenir à 2 Hz" title="Revenir à 2 Hz"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg></button></div></div></div>
+<svg class="circuit" viewBox="-300 -200 600 400" aria-hidden="true">
+<defs>
+<pattern id="board" width="44" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L44 26M0 26L44 0" stroke="#85a297" opacity=".12"/><circle cx="22" cy="13" r="1.4" fill="#828d94" opacity=".5"/></pattern>
+<linearGradient id="alloy"><stop stop-color="#455261"/><stop offset=".38" stop-color="#cad6de"/><stop offset="1" stop-color="#354049"/></linearGradient>
+<linearGradient id="ceramic" x2=".7" y2="1"><stop stop-color="#485362"/><stop offset=".5" stop-color="#252e38"/><stop offset="1" stop-color="#101519"/></linearGradient>
+<linearGradient id="neon" x2=".5" y2="1"><stop stop-color="#faffb9"/><stop offset="1" stop-color="#b6fb23"/></linearGradient>
+<g id="tracks" fill="none" stroke-linecap="round"><path d="M50 0l80 46h68l90 52M72 -13l68 39h82l48 28M97 -25l62 36h151M120 -36l35 20h62M25 15l112 65h42l60 35M0 30l166 96M-24 44l118 68v34l64 37M-48 58l89 52v40M-72 72l72 42v84" stroke="#607478" stroke-width="2"/><path d="M50 0l80 46h68l90 52" pathLength="100" class="pulse" style="animation-delay:-0s"/><path d="M72 -13l68 39h82l48 28" pathLength="100" class="pulse" style="animation-delay:-0.47s"/><path d="M97 -25l62 36h151" pathLength="100" class="pulse" style="animation-delay:-0.94s"/><path d="M120 -36l35 20h62" pathLength="100" class="pulse" style="animation-delay:-1.41s"/><path d="M25 15l112 65h42l60 35" pathLength="100" class="pulse" style="animation-delay:-1.88s"/><path d="M0 30l166 96" pathLength="100" class="pulse" style="animation-delay:-2.3499999999999996s"/><path d="M-24 44l118 68v34l64 37" pathLength="100" class="pulse" style="animation-delay:-2.82s"/><path d="M-48 58l89 52v40" pathLength="100" class="pulse" style="animation-delay:-3.29s"/><path d="M-72 72l72 42v84" pathLength="100" class="pulse" style="animation-delay:-3.76s"/><g stroke="#8eaa96" stroke-width="2" fill="#20282b"><circle cx="270" cy="54" r="4"/><circle cx="217" cy="-16" r="4"/><circle cx="239" cy="115" r="4"/><circle cx="166" cy="126" r="4"/><circle cx="41" cy="150" r="4"/></g></g>
+<g id="contacts"><rect x="-76" y="94" width="9" height="18" rx="2" fill="url(#alloy)"/><rect x="-58" y="94" width="9" height="18" rx="2" fill="url(#alloy)"/><rect x="-40" y="94" width="9" height="18" rx="2" fill="url(#alloy)"/><rect x="-22" y="94" width="9" height="18" rx="2" fill="url(#alloy)"/><rect x="-4" y="94" width="9" height="18" rx="2" fill="url(#alloy)"/><rect x="14" y="94" width="9" height="18" rx="2" fill="url(#alloy)"/><rect x="32" y="94" width="9" height="18" rx="2" fill="url(#alloy)"/><rect x="50" y="94" width="9" height="18" rx="2" fill="url(#alloy)"/><rect x="68" y="94" width="9" height="18" rx="2" fill="url(#alloy)"/></g>
+<rect id="plate" width="194" height="194" x="-97" y="-97" rx="22" transform="scale(1 .58) rotate(45)"/>
+</defs>
+<rect x="-300" y="-200" width="600" height="400" fill="url(#board)"/>
+<g transform="translate(0 12)"><use href="#tracks"/><use href="#tracks" transform="scale(-1 1)"/><use href="#tracks" transform="scale(1 -1)"/><use href="#tracks" transform="scale(-1 -1)"/></g>
+<g transform="translate(0 12) scale(1 .58) rotate(45)"><use href="#contacts"/><use href="#contacts" transform="rotate(90)"/><use href="#contacts" transform="rotate(180)"/><use href="#contacts" transform="rotate(270)"/></g>
+<use href="#plate" y="12" fill="#0a1014" stroke="#67717a"/><use href="#plate" y="5" fill="url(#ceramic)" stroke="#87989f"/><use href="#plate" fill="#12171b"/>
+<use href="#plate" class="aura" fill="#ccff30"/>
+<g class="floating"><use href="#plate" fill="#121920" stroke="#caff42" stroke-width="3"/><use href="#plate" y="-5" fill="#202732"/><use href="#plate" y="-12" fill="url(#ceramic)" stroke="url(#alloy)" stroke-width="2"/>
+<g transform="translate(0 -12) scale(1 .58) rotate(45)"><rect x="-82" y="-82" width="164" height="164" rx="16" fill="none" stroke="#789096" opacity=".6"/><circle cx="70" cy="70" r="4" fill="#daff50"/>
+<g transform="rotate(-45) scale(3) translate(-20 -20)"><path d="M24 4 8 23h11l-3 13 16-20H21Z" fill="#acff22" filter="url(#blur)"/><path d="M24 4 8 23h11l-3 13 16-20H21Z" fill="url(#neon)"/></g></g></g></svg></div>
 <div class="sectionTitle"><h2>Accès rapide</h2><a href="#catalogue" id="summary"></a></div>
 <div class="quick"><a id="lastLab"></a><a id="suggestion"></a><a id="favLink" href="#catalogue"><span id="starMini" class="mini"></span><span><small>Mes favoris</small><strong id="favCount"></strong></span></a></div></section>
 <section id="catalogPage" hidden><div class="catalogTop"><h1>Laboratoires</h1><label class="search"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Rechercher…" aria-label="Rechercher un labo"></label></div>
@@ -600,11 +619,6 @@ applyTheme();
 <script>
 const $=id=>document.getElementById(id),labs=JSON.parse($('voltlab-catalog').textContent);
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
-function trace(){
-const hz=+$('freq').value;$('freqOut').value=hz+' Hz';$('freq').setAttribute('aria-valuetext',hz+' Hz');
-const d=repeat(276,j=>(j?'L':'M')+j*2+' '+(120-80*Math.sin(2*Math.PI*hz*j/275)).toFixed(1));
-$('wave').innerHTML='<path d="'+d+'" stroke-width="3"/><path d="'+d+'" filter="url(#blur)" stroke-width="7" opacity=".48"/>'}
-$('freq').oninput=trace;$('resetFreq').onclick=()=>{$('freq').value=2;trace()};trace();
 const cell='<rect x="-11" y="-59" width="22" height="10" rx="3" fill="url(#steel)"/><rect x="-25" y="-52" width="50" height="110" rx="7" fill="url(#steel)"/><rect x="-25" y="-50" width="50" height="105" rx="5" fill="url(#gold)"/><path d="M-25-20Q0-15 25-20V51Q25 55 21 55H-21Q-25 55-25 51Z" fill="url(#dark)"/><path d="M-7-34H7M0-41v14" stroke="#272233" stroke-width="3"/><g clip-path="url(#cellclip)"><rect class="a-fillup" x="-25" y="-20" width="50" height="75" fill="#ffe27a" opacity="0"/></g><path class="a-bolt" d="M5-9-12 17H-1L-5 37 13 9H2Z" fill="#ffda59"/>';
 const art={
 chaleur:'<g class="a-stir"><g transform="rotate(14 190 100)"><rect x="184" y="12" width="12" height="117" rx="6" fill="url(#glass)" stroke="#deefff"/><path d="M190 41V123" stroke="#ff6958" stroke-width="5" stroke-linecap="round"/></g></g><path d="M111 50V148Q111 166 160 166T209 148V50L219 42Q160 25 105 42Z" fill="url(#glass)" stroke="#c2edff" stroke-width="2"/><path d="M114 92H206V148Q206 163 160 163T114 148Z" fill="url(#water)" opacity=".9"/><ellipse class="a-surf" cx="160" cy="92" rx="46" ry="9" fill="#5ae6ff" stroke="#baffff"/><g class="a-swirl" fill="none" stroke="white" stroke-linecap="round"><ellipse cx="160" cy="92" rx="30" ry="5.5" stroke-width="2" stroke-dasharray="22 72" opacity=".8"/><ellipse cx="160" cy="92" rx="16" ry="3" stroke-width="1.6" stroke-dasharray="12 40" opacity=".6"/></g><path d="M106 43Q162 63 218 43M121 56V140" stroke="white" stroke-opacity=".66" stroke-width="3" fill="none"/>'+repeat(7,i=>'<path d="M204 '+(69+i*12)+'h-'+(i%2?11:20)+'" stroke="white" stroke-width="2"/>')+'<g fill="none" stroke="#baffff"><circle class="a-bub" cx="146" cy="124" r="5"/><circle class="a-bub" cx="160" cy="109" r="3"/><circle class="a-bub" cx="154" cy="145" r="2"/>'+repeat(4,i=>'<circle class="a-bub a-new" cx="'+[128,172,140,190][i]+'" cy="152" r="'+[2.5,3.5,2,3][i]+'" style="animation-delay:-'+(i*.35)+'s"/>')+'</g>',
