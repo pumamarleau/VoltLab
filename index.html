@@ -25,39 +25,49 @@ footer{border-top:1px solid var(--line);margin:46px 0 0;padding:24px 0 36px;colo
 @media(max-width:610px){#grid{grid-template-columns:1fr}.hero{padding:36px 0 28px}h1{font-size:10.1vw}.scope{height:38%;width:42%;top:3%}.mono{font-size:10px}.filters button{font-size:12px;padding:9px 10px}.copy h2{font-size:22px}.art{height:174px}.bar button span{display:none}.bar select{max-width:66vw}.controls{margin-bottom:16px}.filters{gap:5px}.filters button:last-child{font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Animations des labos au survol */
-.art .a-stir,.art .a-surf,.art .a-bub,.art .a-glow,.art .a-fire,.art .a-core,.art .a-spark,.art .a-heat,.art .a-smoke,.art .a-bolt,.art .a-bar{transform-box:fill-box;transform-origin:center}
-.art .a-stir{transform-box:view-box;transform-origin:198px 16px}.art .a-fire,.art .a-core{transform-origin:50% 100%}
-article:hover .a-stir,article:focus-within .a-stir{animation:stir .9s ease-in-out infinite}
-article:hover .a-surf,article:focus-within .a-surf{animation:surf .45s ease-in-out infinite alternate}
-article:hover .a-bub,article:focus-within .a-bub{animation:bub 1.3s ease-in infinite}
-article:hover .a-bub+.a-bub,article:focus-within .a-bub+.a-bub{animation-delay:-.45s}
-article:hover .a-bub+.a-bub+.a-bub,article:focus-within .a-bub+.a-bub+.a-bub{animation-delay:-.9s}
-article:hover .a-fire,article:focus-within .a-fire{animation:flame .5s ease-in-out infinite alternate}
-article:hover .a-core,article:focus-within .a-core{animation:flame .32s ease-in-out infinite alternate-reverse}
-article:hover .a-glow,article:focus-within .a-glow{animation:glow .4s ease-in-out infinite alternate}
-article:hover .a-spark,article:focus-within .a-spark{animation:spark .8s ease-out infinite}
-article:hover .a-heat,article:focus-within .a-heat{animation:heat .7s ease-in-out infinite alternate}
-article:hover .a-smoke,article:focus-within .a-smoke{animation:smoke 2s ease-out infinite}
-article:hover .a-smoke:nth-of-type(2n),article:focus-within .a-smoke:nth-of-type(2n){animation-delay:-1s}
-article:hover .a-smoke:nth-of-type(3n),article:focus-within .a-smoke:nth-of-type(3n){animation-delay:-.5s;animation-duration:2.4s}
-article:hover .a-bar,article:focus-within .a-bar{animation:bar 2.4s steps(1,end) infinite}
-article:hover .a-b1,article:focus-within .a-b1{animation-name:bar2}
-article:hover .a-b2,article:focus-within .a-b2{animation-name:bar3}
-article:hover .a-b3,article:focus-within .a-b3{animation-name:bar4}
-article:hover .a-bolt,article:focus-within .a-bolt{animation:bolt .6s ease-in-out infinite alternate}
-@keyframes stir{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
-@keyframes surf{to{transform:scale(1.04,1.5) translateY(-1px)}}
-@keyframes bub{0%{transform:none;opacity:1}100%{transform:translateY(-40px) scale(.6);opacity:0}}
-@keyframes flame{0%{transform:scale(1,1) skewX(-4deg)}100%{transform:scale(.93,1.08) skewX(5deg)}}
-@keyframes glow{to{opacity:.75;transform:scale(1.08)}}
-@keyframes spark{0%{transform:none;opacity:1}100%{transform:translateY(-14px);opacity:0}}
-@keyframes heat{to{transform:translateY(-6px);opacity:.4}}
-@keyframes smoke{0%{transform:none;opacity:0}20%{opacity:.95}100%{transform:translate(8px,-62px) scale(2.2);opacity:0}}
-@keyframes bar{0%{opacity:.12}20%,100%{opacity:1}}
-@keyframes bar2{0%,20%{opacity:.12}40%,100%{opacity:1}}
-@keyframes bar3{0%,40%{opacity:.12}60%,100%{opacity:1}}
-@keyframes bar4{0%,60%{opacity:.12}80%,100%{opacity:1}}
-@keyframes bolt{to{filter:drop-shadow(0 0 6px #fff6a8);transform:scale(1.08)}}
+.art [class*="a-"]{transform-box:fill-box;transform-origin:center}
+.art .a-stir{transform-box:view-box;transform-origin:183px 128px}.art .a-fire,.art .a-core{transform-origin:50% 100%}.art .a-bar{transform-origin:0 50%}.art .a-fillup{transform-origin:50% 100%}.art .a-swirl{opacity:0}.art .a-new{opacity:0}
+article:hover .a-stir,article:focus-within .a-stir{animation:stir 1.6s ease-in-out infinite}
+article:hover .a-surf,article:focus-within .a-surf{animation:surf 1.6s ease-in-out infinite}
+article:hover .a-swirl,article:focus-within .a-swirl{animation:swirl 1.6s linear infinite}
+article:hover .a-swirl ellipse,article:focus-within .a-swirl ellipse{animation:spin 1.6s linear infinite}
+article:hover .a-bub,article:focus-within .a-bub{animation:bub 1.5s ease-in infinite}
+article:hover .a-glow,article:focus-within .a-glow{animation:glow 1.1s ease-in-out infinite}
+article:hover .a-fire,article:focus-within .a-fire{animation:flame 1s ease-in-out infinite}
+article:hover .a-core,article:focus-within .a-core{animation:core .7s ease-in-out infinite}
+article:hover .a-spark,article:focus-within .a-spark{animation:spark 1s ease-out infinite}
+article:hover .a-ember,article:focus-within .a-ember{animation:ember 1.35s ease-out infinite}
+article:hover .a-heat,article:focus-within .a-heat{animation:heat 1.2s ease-in-out infinite}
+article:hover .a-hot,article:focus-within .a-hot{animation:hot 1.4s ease-in-out infinite}
+article:hover .a-smoke,article:focus-within .a-smoke{animation:smoke 2.4s ease-out infinite}
+article:hover .a-bar,article:focus-within .a-bar{animation:bar0 2.8s ease-out infinite}
+article:hover .a-b1,article:focus-within .a-b1{animation:bar1 2.8s ease-out infinite}
+article:hover .a-b2,article:focus-within .a-b2{animation:bar2 2.8s ease-out infinite}
+article:hover .a-b3,article:focus-within .a-b3{animation:bar3 2.8s ease-out infinite}
+article:hover .a-shell,article:focus-within .a-shell{animation:shell 2.8s ease-in-out infinite}
+article:hover .a-bolt,article:focus-within .a-bolt{animation:bolt .7s ease-in-out infinite alternate}
+article:hover .a-fillup,article:focus-within .a-fillup{animation:fillup 1.8s ease-in-out infinite}
+article:hover .a-bub:nth-child(2),article:focus-within .a-bub:nth-child(2){animation-delay:-.5s}article:hover .a-bub:nth-child(3),article:focus-within .a-bub:nth-child(3){animation-delay:-1s}
+@keyframes stir{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-22px,3px) rotate(-5deg)}50%{transform:translate(-46px,0) rotate(-9deg)}75%{transform:translate(-22px,-3px) rotate(-4deg)}}
+@keyframes surf{0%,100%{transform:rotate(2deg) scaleY(1.15)}50%{transform:rotate(-2deg) scaleY(1.3)}}
+@keyframes swirl{0%,100%{opacity:1}}
+@keyframes spin{to{stroke-dashoffset:-94}}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(3px,-52px) scale(.5);opacity:0}}
+@keyframes glow{0%,100%{opacity:.4;transform:scale(1)}30%{opacity:.75;transform:scale(1.1)}60%{opacity:.5;transform:scale(1.03)}80%{opacity:.7;transform:scale(1.08)}}
+@keyframes flame{0%,100%{transform:scale(1,1) skewX(0)}20%{transform:scale(.96,1.07) skewX(-5deg)}45%{transform:scale(1.03,.95) skewX(3deg)}70%{transform:scale(.95,1.1) skewX(6deg)}85%{transform:scale(1.02,.98) skewX(-2deg)}}
+@keyframes core{0%,100%{transform:scale(1,1) skewX(2deg)}35%{transform:scale(.9,1.14) skewX(-6deg)}65%{transform:scale(1.05,.92) skewX(4deg)}}
+@keyframes spark{0%{transform:none;opacity:1}100%{transform:translateY(-16px);opacity:0}}
+@keyframes ember{0%{transform:translate(0,30px) scale(1);opacity:0}15%{opacity:1}50%{transform:translate(6px,0) scale(.9)}100%{transform:translate(-4px,-34px) scale(.3);opacity:0}}
+@keyframes heat{0%,100%{transform:translate(0,0);opacity:1}50%{transform:translate(3px,-7px);opacity:.35}}
+@keyframes hot{0%,100%{opacity:0}50%{opacity:.2}}
+@keyframes smoke{0%{transform:translate(0,6px) scale(.5);opacity:0}20%{opacity:.85}60%{transform:translate(8px,-28px) scale(1.5);opacity:.55}100%{transform:translate(-4px,-50px) scale(2.1);opacity:0}}
+@keyframes shell{0%,82%{filter:none}90%{filter:drop-shadow(0 0 8px #7dffc0)}100%{filter:none}}
+@keyframes bolt{to{filter:drop-shadow(0 0 7px #fff6a8);transform:scale(1.1)}}
+@keyframes fillup{0%{transform:scaleY(0);opacity:.5}75%{transform:scaleY(1);opacity:.5}100%{transform:scaleY(1);opacity:0}}
+@keyframes bar0{0%{opacity:.12;transform:scaleX(1)}1%{opacity:1;transform:scaleX(.15)}10%,92%{opacity:1;transform:scaleX(1)}100%{opacity:.12;transform:scaleX(1)}}
+@keyframes bar1{0%,18%{opacity:.12;transform:scaleX(1)}19%{opacity:1;transform:scaleX(.15)}28%,92%{opacity:1;transform:scaleX(1)}100%{opacity:.12;transform:scaleX(1)}}
+@keyframes bar2{0%,36%{opacity:.12;transform:scaleX(1)}37%{opacity:1;transform:scaleX(.15)}46%,92%{opacity:1;transform:scaleX(1)}100%{opacity:.12;transform:scaleX(1)}}
+@keyframes bar3{0%,54%{opacity:.12;transform:scaleX(1)}55%{opacity:1;transform:scaleX(.15)}64%,92%{opacity:1;transform:scaleX(1)}100%{opacity:.12;transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.art *{animation:none!important}}
 
 .bar{padding:10px 2%;gap:8px}.bar #browse{background:var(--lime);color:#151811;border:0;padding:11px 16px}.bar #browse:hover{background:#ecff9d}.bar .flex{gap:7px}.bar #current{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar #progress{font:13px Consolas,monospace;color:#bbc1cb;white-space:nowrap;padding:0 5px}.bar button{min-height:40px}.bar button:hover{color:var(--lime)}
@@ -164,11 +174,12 @@ applyTheme();
 <linearGradient id="dark"><stop stop-color="#202332"/><stop offset=".3" stop-color="#51576a"/><stop offset=".8" stop-color="#10121b"/><stop offset="1" stop-color="#373948"/></linearGradient>
 <linearGradient id="green" x2=".4" y2="1"><stop stop-color="#c3ffaf"/><stop offset=".55" stop-color="#57f5a3"/><stop offset="1" stop-color="#00b995"/></linearGradient>
 <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
-</defs></svg>
+<clipPath id="cellclip"><rect x="-25" y="-50" width="50" height="105" rx="5"/></clipPath></defs></svg>
 <div id="home"><header><nav class="wrap"><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#daff50"/><path d="M24 4 8 23h11l-3 13 16-20H21Z" fill="#101115"/></svg><span>Volt<span>Lab</span></span></div>
 <div class="tools"><label class="search"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Rechercher…" aria-label="Rechercher un labo"></label><a id="aboutLink" href="#about" lang="en">About us</a><button id="settingsBtn" aria-haspopup="dialog" aria-controls="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9M6 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M8 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Réglages</button></div></nav></header><dialog id="settings" aria-labelledby="setTitle"><div class="top"><h2 id="setTitle">Réglages</h2><button id="closeSettings" aria-label="Fermer les réglages"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><fieldset><legend>Thème</legend><div class="modes"><label><input type="radio" name="theme" value="system"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg>Système</span></label><label><input type="radio" name="theme" value="light"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>Clair</span></label><label><input type="radio" name="theme" value="dark"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Sombre</span></label></div><p id="themeHint" aria-live="polite"></p></fieldset></dialog><dialog id="notes" aria-labelledby="notesTitle">
 <div class="top"><h2 id="notesTitle">Notes de mise à jour</h2><button id="closeNotes" aria-label="Fermer les notes" autofocus><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
 <div id="history">
+<section><code>early 0.2.5</code><h3>Animations plus fluides</h3><p>Le thermomètre tourne dans l’eau en faisant un tourbillon, le feu crépite et lâche des braises, la résistance chauffe et fume, et les piles se remplissent d’énergie.</p></section>
 <section><code>early 0.2.4</code><h3>Labos animés</h3><p>Passe la souris sur un labo : l’eau s’agite, le feu danse, la résistance fume et la batterie se recharge.</p></section>
 <section><code>early 0.2.3</code><h3>About us</h3><p>Découvre pourquoi on a créé VoltLab et retrouve les profils GitHub de l’équipe depuis l’accueil.</p></section>
 <section><code>early 0.2.2</code><h3>Retour du labo sur les piles</h3><p>Le labo 04 réunit le montage en série ou en parallèle, le calcul de l’autonomie et le bilan énergétique. Une seule fiche regroupe ces fonctions.</p></section>
@@ -196,13 +207,13 @@ $('wave').innerHTML=repeat(25,i=>{
 const d=repeat(276,j=>{const x=j*2,y=120+(82-i*1.7)*Math.sin(x*.028+i*.049)*Math.exp(-(((x-294)/192)**2));return (j?'L':'M')+x+' '+y.toFixed(1)});
 return '<path d="'+d+'" opacity="'+(i===0?1:.12-i*.003)+'" stroke-width="'+(i?1:2.8)+'"/>'+(i?'':'<path d="'+d+'" filter="url(#blur)" stroke-width="6" opacity=".44"/>')
 })+'<circle cx="281" cy="201.6" r="5" fill="#daff50" stroke="#0c0e11" stroke-width="2"/>';
-const cell='<rect x="-11" y="-59" width="22" height="10" rx="3" fill="url(#steel)"/><rect x="-25" y="-52" width="50" height="110" rx="7" fill="url(#steel)"/><rect x="-25" y="-50" width="50" height="105" rx="5" fill="url(#gold)"/><path d="M-25-20Q0-15 25-20V51Q25 55 21 55H-21Q-25 55-25 51Z" fill="url(#dark)"/><path d="M-7-34H7M0-41v14" stroke="#272233" stroke-width="3"/><path class="a-bolt" d="M5-9-12 17H-1L-5 37 13 9H2Z" fill="#ffda59"/>';
+const cell='<rect x="-11" y="-59" width="22" height="10" rx="3" fill="url(#steel)"/><rect x="-25" y="-52" width="50" height="110" rx="7" fill="url(#steel)"/><rect x="-25" y="-50" width="50" height="105" rx="5" fill="url(#gold)"/><path d="M-25-20Q0-15 25-20V51Q25 55 21 55H-21Q-25 55-25 51Z" fill="url(#dark)"/><path d="M-7-34H7M0-41v14" stroke="#272233" stroke-width="3"/><g clip-path="url(#cellclip)"><rect class="a-fillup" x="-25" y="-20" width="50" height="75" fill="#ffe27a" opacity="0"/></g><path class="a-bolt" d="M5-9-12 17H-1L-5 37 13 9H2Z" fill="#ffda59"/>';
 const art={
-chaleur:'<g class="a-stir"><g transform="rotate(14 190 100)"><rect x="184" y="12" width="12" height="117" rx="6" fill="url(#glass)" stroke="#deefff"/><path d="M190 41V123" stroke="#ff6958" stroke-width="5" stroke-linecap="round"/></g></g><path d="M111 50V148Q111 166 160 166T209 148V50L219 42Q160 25 105 42Z" fill="url(#glass)" stroke="#c2edff" stroke-width="2"/><path d="M114 92H206V148Q206 163 160 163T114 148Z" fill="url(#water)" opacity=".9"/><ellipse class="a-surf" cx="160" cy="92" rx="46" ry="9" fill="#5ae6ff" stroke="#baffff"/><path d="M106 43Q162 63 218 43M121 56V140" stroke="white" stroke-opacity=".66" stroke-width="3" fill="none"/>'+repeat(7,i=>'<path d="M204 '+(69+i*12)+'h-'+(i%2?11:20)+'" stroke="white" stroke-width="2"/>')+'<g fill="none" stroke="#baffff"><circle class="a-bub" cx="146" cy="124" r="5"/><circle class="a-bub" cx="160" cy="109" r="3"/><circle class="a-bub" cx="154" cy="145" r="2"/></g>',
-feu:'<ellipse class="a-glow" cx="160" cy="109" rx="54" ry="45" fill="#ff5700" opacity=".4" filter="url(#blur)"/>'+[-13,13].map(a=>'<g transform="rotate('+a+' 160 143)"><rect x="95" y="130" width="130" height="24" rx="10" fill="#713723" stroke="#ca6731" stroke-width="2"/><path d="M103 137h97m-79 9h72" stroke="#ad5225" stroke-width="3"/><ellipse cx="215" cy="142" rx="10" ry="12" fill="#f49c50"/><ellipse cx="215" cy="142" rx="5" ry="7" fill="#ad4c24"/></g>').join('')+'<g class="a-fire"><path d="M159 139C111 137 99 94 128 65Q125 87 139 85C132 60 170 46 152 14Q193 36 183 81Q197 76 196 57C231 108 197 139 159 139" fill="url(#fire)"/><path class="a-core" d="M161 139Q121 133 144 96L151 109Q166 97 162 70Q199 118 174 135Z" fill="#fff497"/></g><path class="a-spark" d="M113 68l-5-11m96-16 5-8m-80 14 2-7" stroke="#ffa446" stroke-width="4" stroke-linecap="round"/>',
-resistance:'<g transform="translate(160 96) rotate(-26)"><path d="M-127 0H127" stroke="#b9bcc9" stroke-width="8"/><path d="M-127-2H127" stroke="white" stroke-width="2"/><path d="M-76-18Q-76-30-64-30H-49L-35-23H35L49-30H64Q76-30 76-18V18Q76 30 64 30H49L35 23H-35L-49 30H-64Q-76 30-76 18Z" fill="#bd97fa"/><path d="M-55-30v60M-28-23v46" stroke="#463070" stroke-width="12"/><path d="M0-23v46" stroke="#ff6331" stroke-width="13"/><path d="M53-30v60" stroke="#ffd160" stroke-width="9"/><path d="M-73 13H73" stroke="#2b153d" stroke-width="16" opacity=".55" filter="url(#blur)"/><path d="M-68-16H-48L-34-11H34L47-16H67" stroke="white" stroke-width="6" opacity=".5" fill="none" stroke-linecap="round"/></g>'+repeat(3,i=>'<path class="a-heat" d="M'+(95+i*15)+' 72q8-8 0-16t0-16" stroke="#ddaaff" stroke-width="3" fill="none" stroke-linecap="round"/>')+repeat(4,i=>'<circle class="a-smoke" cx="'+[150,170,160,178][i]+'" cy="80" r="'+(9+i%2*4)+'" fill="#d9d2e6" opacity="0" filter="url(#blur)"/>'),
+chaleur:'<g class="a-stir"><g transform="rotate(14 190 100)"><rect x="184" y="12" width="12" height="117" rx="6" fill="url(#glass)" stroke="#deefff"/><path d="M190 41V123" stroke="#ff6958" stroke-width="5" stroke-linecap="round"/></g></g><path d="M111 50V148Q111 166 160 166T209 148V50L219 42Q160 25 105 42Z" fill="url(#glass)" stroke="#c2edff" stroke-width="2"/><path d="M114 92H206V148Q206 163 160 163T114 148Z" fill="url(#water)" opacity=".9"/><ellipse class="a-surf" cx="160" cy="92" rx="46" ry="9" fill="#5ae6ff" stroke="#baffff"/><g class="a-swirl" fill="none" stroke="white" stroke-linecap="round"><ellipse cx="160" cy="92" rx="30" ry="5.5" stroke-width="2" stroke-dasharray="22 72" opacity=".8"/><ellipse cx="160" cy="92" rx="16" ry="3" stroke-width="1.6" stroke-dasharray="12 40" opacity=".6"/></g><path d="M106 43Q162 63 218 43M121 56V140" stroke="white" stroke-opacity=".66" stroke-width="3" fill="none"/>'+repeat(7,i=>'<path d="M204 '+(69+i*12)+'h-'+(i%2?11:20)+'" stroke="white" stroke-width="2"/>')+'<g fill="none" stroke="#baffff"><circle class="a-bub" cx="146" cy="124" r="5"/><circle class="a-bub" cx="160" cy="109" r="3"/><circle class="a-bub" cx="154" cy="145" r="2"/>'+repeat(4,i=>'<circle class="a-bub a-new" cx="'+[128,172,140,190][i]+'" cy="152" r="'+[2.5,3.5,2,3][i]+'" style="animation-delay:-'+(i*.35)+'s"/>')+'</g>',
+feu:'<ellipse class="a-glow" cx="160" cy="109" rx="54" ry="45" fill="#ff5700" opacity=".4" filter="url(#blur)"/>'+[-13,13].map(a=>'<g transform="rotate('+a+' 160 143)"><rect x="95" y="130" width="130" height="24" rx="10" fill="#713723" stroke="#ca6731" stroke-width="2"/><path d="M103 137h97m-79 9h72" stroke="#ad5225" stroke-width="3"/><ellipse cx="215" cy="142" rx="10" ry="12" fill="#f49c50"/><ellipse cx="215" cy="142" rx="5" ry="7" fill="#ad4c24"/></g>').join('')+'<g class="a-fire"><path d="M159 139C111 137 99 94 128 65Q125 87 139 85C132 60 170 46 152 14Q193 36 183 81Q197 76 196 57C231 108 197 139 159 139" fill="url(#fire)"/><path class="a-core" d="M161 139Q121 133 144 96L151 109Q166 97 162 70Q199 118 174 135Z" fill="#fff497"/></g>'+repeat(5,i=>'<circle class="a-ember" cx="'+[138,165,182,150,172][i]+'" cy="'+[70,45,66,58,30][i]+'" r="'+[2.5,2,3,1.8,2.2][i]+'" fill="'+(i%2?'#ffd36b':'#ff8a3d')+'" opacity="0" style="animation-delay:-'+(i*.27)+'s"/>')+'<path class="a-spark" d="M113 68l-5-11m96-16 5-8m-80 14 2-7" stroke="#ffa446" stroke-width="4" stroke-linecap="round"/>',
+resistance:'<g transform="translate(160 96) rotate(-26)"><path d="M-127 0H127" stroke="#b9bcc9" stroke-width="8"/><path d="M-127-2H127" stroke="white" stroke-width="2"/><path d="M-76-18Q-76-30-64-30H-49L-35-23H35L49-30H64Q76-30 76-18V18Q76 30 64 30H49L35 23H-35L-49 30H-64Q-76 30-76 18Z" fill="#bd97fa"/><path d="M-55-30v60M-28-23v46" stroke="#463070" stroke-width="12"/><path d="M0-23v46" stroke="#ff6331" stroke-width="13"/><path d="M53-30v60" stroke="#ffd160" stroke-width="9"/><path d="M-73 13H73" stroke="#2b153d" stroke-width="16" opacity=".55" filter="url(#blur)"/><path d="M-68-16H-48L-34-11H34L47-16H67" stroke="white" stroke-width="6" opacity=".5" fill="none" stroke-linecap="round"/><path class="a-hot" d="M-76-18Q-76-30-64-30H-49L-35-23H35L49-30H64Q76-30 76-18V18Q76 30 64 30H49L35 23H-35L-49 30H-64Q-76 30-76 18Z" fill="#ff5a1f" opacity="0"/></g>'+repeat(3,i=>'<path class="a-heat" d="M'+(95+i*15)+' 72q8-8 0-16t0-16" stroke="#ddaaff" stroke-width="3" fill="none" stroke-linecap="round"/>')+repeat(6,i=>'<circle class="a-smoke" cx="'+[150,170,160,184,142,176][i]+'" cy="'+[78,70,74,64,82,72][i]+'" r="'+[10,13,9,12,8,11][i]+'" fill="#e4deee" opacity="0" filter="url(#blur)" style="animation-delay:-'+(i*.4)+'s"/>'),
 piles:'<g transform="translate(132 98) rotate(-17)">'+cell+'</g><g transform="translate(194 91) rotate(14)">'+cell+'</g>',
-charge:'<g transform="translate(160 94) rotate(-12)"><rect x="69" y="-17" width="14" height="34" rx="5" fill="url(#steel)"/><rect x="-78" y="-41" width="151" height="86" rx="15" fill="#53867e"/><rect x="-78" y="-45" width="151" height="86" rx="15" fill="#132b30" stroke="#b6eee0" stroke-width="4"/>'+repeat(4,i=>'<rect class="a-bar a-b'+i+'" x="'+(-67+i*33)+'" y="-34" width="28" height="64" rx="6" fill="url(#green)" opacity="'+(i===3?.12:1)+'"/>')+'<path class="a-bolt" d="M9-56-30 5H-7L-15 51 26-13H1Z" fill="#ecfff4" stroke="#173f38" stroke-width="4" stroke-linejoin="round"/></g>'
+charge:'<g transform="translate(160 94) rotate(-12)"><rect x="69" y="-17" width="14" height="34" rx="5" fill="url(#steel)"/><rect x="-78" y="-41" width="151" height="86" rx="15" fill="#53867e"/><rect class="a-shell" x="-78" y="-45" width="151" height="86" rx="15" fill="#132b30" stroke="#b6eee0" stroke-width="4"/>'+repeat(4,i=>'<rect class="a-bar a-b'+i+'" x="'+(-67+i*33)+'" y="-34" width="28" height="64" rx="6" fill="url(#green)" opacity="'+(i===3?.12:1)+'"/>')+'<path class="a-bolt" d="M9-56-30 5H-7L-15 51 26-13H1Z" fill="#ecfff4" stroke="#173f38" stroke-width="4" stroke-linejoin="round"/></g>'
 };
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('volt-fav')||'[]'))}catch{}
 let active='all',scrollPos=0;
