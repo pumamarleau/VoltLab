@@ -1,0 +1,19 @@
+name: "💡 Proposer une idée ou un labo"
+description: Une idée de labo, une amélioration ou une question.
+title: "[Idée] "
+labels: ["idée"]
+body:
+  - type: markdown
+    attributes:
+      value: "Toutes les idées sont les bienvenues ! N'écris pas de données personnelles : cette page est publique."
+  - type: textarea
+    id: idee
+    attributes:
+      label: Ton idée
+      description: Décris ce que tu aimerais voir sur VoltLab (un nouveau labo, une amélioration…).
+    validations:
+      required: true
+  - type: input
+    id: chapitre
+    attributes:
+      label: Chapitre du cours (si tu le connais)

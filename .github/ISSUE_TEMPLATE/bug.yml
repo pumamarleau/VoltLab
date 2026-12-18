@@ -1,0 +1,27 @@
+name: "🐞 Signaler un bug"
+description: Quelque chose ne marche pas sur VoltLab ? Dis-nous quoi.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Merci de nous aider à améliorer VoltLab ! N'écris pas de données personnelles : cette page est publique."
+  - type: input
+    id: labo
+    attributes:
+      label: Où ?
+      description: Le labo ou la page concernée (ex. « Chemin de l'électricité », « Accueil »).
+    validations:
+      required: true
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Qu'est-ce qui ne marche pas ?
+      description: Explique ce que tu as fait et ce qui s'est passé. Une capture d'écran aide beaucoup.
+    validations:
+      required: true
+  - type: dropdown
+    id: appareil
+    attributes:
+      label: Appareil
+      options: ["Ordinateur", "Téléphone", "Tablette"]
