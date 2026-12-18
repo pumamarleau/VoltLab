@@ -61,7 +61,31 @@ body:has(dialog[open]){overflow:hidden}
 #history h3{font-size:18px;letter-spacing:-.35px;margin:6px 0}#history p{font-size:15px}
 @media(max-width:900px){#notesBtn span{display:none}#notesBtn{padding:9px}.tools{gap:9px}.search{width:min(30vw,205px)}}
 @media(max-width:610px){.search{width:100%}.status{padding:7px 9px}#history{padding:20px 16px 20px 23px}#history section{padding-left:17px}#notes .top{padding:14px 16px}#notes h2{font-size:20px}}
-@media(prefers-color-scheme:light){
+
+.release{gap:20px;flex-wrap:wrap;margin:12px 0}
+.release h1{margin:0;font-size:clamp(34px,4.5vw,62px);white-space:nowrap}
+.release h1 .status{display:inline;font:inherit;letter-spacing:inherit;padding:0;background:none;border:0;color:var(--lime)}
+.release h1 .status:before{display:none}
+#notesBtn span{display:inline}
+#settingsBtn,#closeSettings{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;padding:10px 13px;border:1px solid var(--line);border-radius:12px}
+#settingsBtn:hover,#closeSettings:hover{border-color:var(--lime)}
+#settings{width:min(430px,93vw);background:#16181e;color:inherit;border-radius:20px;border:1px solid var(--line);padding:0;box-shadow:0 24px 90px #0005}
+#settings::backdrop{background:#080a10aa;backdrop-filter:blur(6px)}
+#settings .top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+#settings h2{font-size:22px;margin:0}#closeSettings{padding:8px}
+#settings fieldset{margin:20px;border:0;padding:0;min-width:0}
+#settings legend{font-weight:600;margin-bottom:12px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modes label{position:relative;cursor:pointer}.modes input{position:absolute;opacity:0;width:1px;height:1px}
+.modes span{display:grid;justify-items:center;padding:16px 0;gap:9px;font-size:14px;font-weight:600;border-radius:13px;border:1px solid var(--line)}
+.modes input:checked+span{background:#acd93420;color:var(--lime);border-color:var(--lime)}
+.modes input:focus-visible+span{outline:2px solid var(--lime);outline-offset:2px}.modes label:hover span{border-color:var(--lime)}
+#themeHint{margin-top:16px;font-size:14px}
+@media(max-width:950px){.scope{width:32%}.release{gap:12px}}
+@media(max-width:760px){.scope{width:27%;height:35%;top:4%}.release h1{font-size:clamp(22px,6.3vw,37px)}}
+@media(max-width:510px){.release{gap:7px}.release h1{font-size:6.1vw}#notesBtn{font-size:12px;padding:7px 9px}#notesBtn svg{display:none}.hero p{font-size:14px}}
+</style><style id="lightSheet" media="(prefers-color-scheme: light)">
+#settings{background:white}
 :root{color-scheme:light;--lime:#466500;--muted:#505c6b;--line:#dce1e8}
 body{background:#f5f7fa;color:#151c29}
 header,article,#notes,#picker,#viewer,#picker .heading{background:#fff;color:#151c29;border-color:var(--line)}
@@ -75,8 +99,13 @@ input{color:#151c29}input::placeholder,.total,footer,.bar #progress,#choices h3,
 .choice[aria-current]{background:#edf9d0;color:#334c00;border-color:#779b21}
 .launch,.launch:hover{color:color-mix(in srgb,var(--c) 39%,#091323)}
 .star[aria-pressed=true] .icon,.star:hover{color:#daff50;fill:#daff50}
-}
-</style></head><body>
+</style><script>
+const lightSheet=document.getElementById('lightSheet');
+let theme='system';
+try{const stored=localStorage.getItem('volt-theme');if(['light','dark'].includes(stored))theme=stored}catch{}
+function applyTheme(){lightSheet.media=theme==='system'?'(prefers-color-scheme: light)':theme==='light'?'all':'not all'}
+applyTheme();
+</script></head><body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <path id="star" d="m12 3 2.9 5.9 6.6 1-4.8 4.6 1.2 6.5-5.9-3.1L6.1 21l1.2-6.5-4.8-4.6 6.6-1Z"/>
 <path id="arrow" d="M5 19 19 5M6 5h13v13"/>
@@ -90,16 +119,17 @@ input{color:#151c29}input::placeholder,.total,footer,.bar #progress,#choices h3,
 <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
 </defs></svg>
 <div id="home"><header><nav class="wrap"><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#daff50"/><path d="M24 4 8 23h11l-3 13 16-20H21Z" fill="#101115"/></svg><span>Volt<span>Lab</span></span></div>
-<div class="tools"><label class="search"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Rechercher…" aria-label="Rechercher un labo"></label><div class="release"><span class="status"></span><button id="notesBtn" aria-label="Notes de mise à jour" aria-haspopup="dialog" aria-controls="notes" title="Notes de mise à jour"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg><span>Patch notes</span></button></div></div></nav></header><dialog id="notes" aria-labelledby="notesTitle">
+<div class="tools"><label class="search"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Rechercher…" aria-label="Rechercher un labo"></label><button id="settingsBtn" aria-haspopup="dialog" aria-controls="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9M6 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M8 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Réglages</button></div></nav></header><dialog id="settings" aria-labelledby="setTitle"><div class="top"><h2 id="setTitle">Réglages</h2><button id="closeSettings" aria-label="Fermer les réglages"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><fieldset><legend>Thème</legend><div class="modes"><label><input type="radio" name="theme" value="system"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg>Système</span></label><label><input type="radio" name="theme" value="light"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>Clair</span></label><label><input type="radio" name="theme" value="dark"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Sombre</span></label></div><p id="themeHint" aria-live="polite"></p></fieldset></dialog><dialog id="notes" aria-labelledby="notesTitle">
 <div class="top"><h2 id="notesTitle">Notes de mise à jour</h2><button id="closeNotes" aria-label="Fermer les notes" autofocus><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
 <div id="history">
+<section><code>early 0.2.1</code><h3>Choix du thème</h3><p>Dans Réglages, choisis Système, Clair ou Sombre. La version et les patch notes sont maintenant côte à côte sur l’accueil.</p></section>
 <section><code>early 0.2.0</code><h3>Thème automatique et historique</h3><p>VoltLab suit le mode clair ou sombre de ton appareil, même quand tu le modifies en cours de session. Retrouve les nouveautés de chaque version à côté du numéro de version.</p></section>
 <section><code>early 0.1.2</code><h3>Un catalogue plus court</h3><p>Les montages de piles 01, 02 et 04 quittent le catalogue. L’accueil affiche désormais la version de VoltLab et les quatre labos restants.</p></section>
 <section><code>early 0.1.1</code><h3>Passer d’un labo à l’autre</h3><p>Le bouton « Tous les labos » regroupe les simulations par chapitre. Les flèches permettent de changer de labo sans repasser par l’accueil.</p></section>
 <section><code>early 0.1.0</code><h3>Première version en ligne</h3><p>Les chapitres 5 et 6 arrivent sur GitHub Pages avec la recherche, les filtres, les favoris et le plein écran.</p></section>
 <section><code>Prototype local</code><h3>Les débuts de VoltLab</h3><p>Une première page réunit quatre expériences sur les piles et les accumulateurs dans un fichier utilisable hors ligne.</p></section>
 </div></dialog>
-<main class="wrap"><div class="hero"><div class="mono">Électrotechnique 1</div><h1>Mes laboratoires<span>.</span></h1><p id="summary"></p>
+<main class="wrap"><div class="hero"><div class="mono">Électrotechnique 1</div><div class="release"><h1>VoltLab <span class="status"></span></h1><button id="notesBtn" aria-label="Notes de mise à jour" aria-haspopup="dialog" aria-controls="notes" title="Notes de mise à jour"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg><span>Patch notes</span></button></div><p id="summary"></p>
 <svg class="scope" viewBox="0 0 550 240" aria-hidden="true"><defs><pattern id="squares" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#ffffff23"/></pattern></defs><rect width="550" height="240" fill="url(#squares)"/><path d="M0 120H550M270 0V240" stroke="#c5d0ba66" stroke-dasharray="3 5"/><g id="wave" fill="none" stroke="#daff50"></g></svg></div>
 <div class="controls"><div class="filters" id="filters"></div><span class="total" id="total" aria-live="polite"></span></div>
 <div id="grid"></div><div id="empty" hidden><p></p><button id="clear">Voir tous les labos</button></div>
@@ -127,11 +157,21 @@ const icon=id=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use hr
 const chapters=[...new Set(labs.map(l=>l.chapter))].sort((a,b)=>a-b);
 
 document.querySelector('.status').textContent=document.querySelector('#history code').textContent;
+
+const settings=$('settings');
+function reflectTheme(){
+for(const input of settings.querySelectorAll('input'))input.checked=input.value===theme;
+$('themeHint').textContent=theme==='system'?'VoltLab suit le thème de ton appareil.':'Le thème '+(theme==='dark'?'sombre':'clair')+' reste actif même si ton appareil change de thème.';
+}
+settings.onchange=e=>{theme=e.target.value;applyTheme();reflectTheme();try{localStorage.setItem('volt-theme',theme)}catch{$('themeHint').textContent='Choix appliqué pour cette session.'}};
+$('settingsBtn').onclick=()=>{reflectTheme();settings.showModal()};
+$('closeSettings').onclick=()=>settings.close();
+settings.onclick=e=>{if(e.target===settings){const b=settings.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)settings.close()}};
 const notes=$('notes');
 $('notesBtn').onclick=()=>{notes.showModal();notes.scrollTop=0};
 $('closeNotes').onclick=()=>notes.close();
 notes.onclick=e=>{if(e.target===notes){const b=notes.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)notes.close()}};
-$('summary').textContent='Bienvenue sur VoltLab '+document.querySelector('.status').textContent+' ! '+labs.length+' laboratoires · '+chapters.length+' chapitres';
+$('summary').textContent=labs.length+' laboratoires · '+chapters.length+' chapitres';
 for(const [key,label] of [['all','Tous'],...chapters.map(c=>[c,'Chapitre '+c]),['fav','Favoris']]){
 const btn=document.createElement('button');btn.innerHTML=(key==='fav'?icon('star'):'')+label;btn.setAttribute('aria-label',label);btn.onclick=()=>{active=key;render()};btn.key=key;$('filters').append(btn)}
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -168,7 +208,7 @@ for(const chapter of chapters){
 $('browse').onclick=()=>{picker.showModal();picker.querySelector('[aria-current]').focus()};
 $('dismiss').onclick=()=>picker.close();
 picker.onclick=e=>{if(e.target===picker){const r=picker.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close()}};
-function route(){if(notes.open)notes.close();
+function route(){if(settings.open)settings.close();if(notes.open)notes.close();
 if(picker.open)picker.close();
 const index=entries.findIndex(e=>e.key===location.hash.slice(1)),entry=entries[index];
 if(!$('home').hidden)scrollPos=scrollY;
