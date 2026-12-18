@@ -41,6 +41,41 @@ footer{border-top:1px solid var(--line);margin:46px 0 0;padding:24px 0 36px;colo
 .status{display:flex;font:600 13px Consolas,monospace;background:#daff5010;border:1px solid #daff5033;border-radius:20px;padding:8px 12px;color:var(--lime);white-space:nowrap;margin:0}
 @media(min-width:971px){#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.copy{padding:19px}.copy h2{font-size:20px}.art{height:170px}}
 @media(max-width:610px){nav{height:auto;flex-wrap:wrap;gap:12px;padding:15px 0}.tools{display:contents}.search{order:3;width:100%}.status{font-size:12px}.hero{padding-top:26px}}
+
+.release{display:flex;align-items:center;gap:7px}
+#notesBtn,#closeNotes{display:flex;align-items:center;gap:7px;background:#1c1f25;border:1px solid #383c45;border-radius:20px;padding:8px 12px;font-size:13px;font-weight:600}
+#notesBtn:hover,#closeNotes:hover{border-color:var(--lime)}#notesBtn svg{width:17px;height:17px}
+#notes{color:inherit;background:#16181e;border:1px solid #343942;border-radius:22px;padding:0;width:min(560px,93vw);max-height:85dvh;overscroll-behavior:contain;box-shadow:0 24px 90px #0005}
+#notes::backdrop{background:#080a10aa;backdrop-filter:blur(6px)}
+body:has(dialog[open]){overflow:hidden}
+#notes .top{display:flex;position:sticky;top:0;z-index:2;background:inherit;align-items:center;justify-content:space-between;padding:19px 23px;border-bottom:1px solid var(--line)}
+#notes h2{font-size:22px;letter-spacing:-.6px;margin:0}#closeNotes{padding:8px}
+#history{padding:24px 24px 26px 32px}
+#history section{border-left:1px solid var(--line);position:relative;padding:0 0 25px 24px}
+#history section:last-child{border-color:transparent;padding-bottom:0}
+#history section:before{content:"";background:#808896;position:absolute;top:4px;left:-5px;width:9px;height:9px;border-radius:50%}
+#history section:first-child:before{background:var(--lime);box-shadow:0 0 0 5px #bddd431e}
+#history code{font:600 13px Consolas,monospace;color:var(--muted)}
+#history section:first-child code{color:var(--lime)}
+#history section:first-child code:after{content:"ACTUELLE";font:700 10px 'Segoe UI',sans-serif;letter-spacing:1px;padding:4px 8px;background:#b7e24320;border-radius:6px;margin-left:10px}
+#history h3{font-size:18px;letter-spacing:-.35px;margin:6px 0}#history p{font-size:15px}
+@media(max-width:900px){#notesBtn span{display:none}#notesBtn{padding:9px}.tools{gap:9px}.search{width:min(30vw,205px)}}
+@media(max-width:610px){.search{width:100%}.status{padding:7px 9px}#history{padding:20px 16px 20px 23px}#history section{padding-left:17px}#notes .top{padding:14px 16px}#notes h2{font-size:20px}}
+@media(prefers-color-scheme:light){
+:root{color-scheme:light;--lime:#466500;--muted:#505c6b;--line:#dce1e8}
+body{background:#f5f7fa;color:#151c29}
+header,article,#notes,#picker,#viewer,#picker .heading{background:#fff;color:#151c29;border-color:var(--line)}
+article{box-shadow:0 6px 18px #202d4209}
+.search,#notesBtn,#closeNotes,#dismiss,.bar button,.choice{background:#f3f5f8;color:#263246;border-color:#d4dae2}
+input{color:#151c29}input::placeholder,.total,footer,.bar #progress,#choices h3,.choice small{color:#546072}
+.status{background:#effad7;border-color:#d8e8b7}.scope{filter:invert(1) hue-rotate(180deg)}
+.filters button{color:#434e5d;background:white;border-color:#d3d9e2}
+.filters button:hover,.bar button:hover,.choice:hover,#notesBtn:hover,#closeNotes:hover{color:#223002;background:#eef8d5;border-color:#94b354}
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover,.bar #browse{color:#162004;background:#d1f85c;border-color:#b5db40}
+.choice[aria-current]{background:#edf9d0;color:#334c00;border-color:#779b21}
+.launch,.launch:hover{color:color-mix(in srgb,var(--c) 39%,#091323)}
+.star[aria-pressed=true] .icon,.star:hover{color:#daff50;fill:#daff50}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <path id="star" d="m12 3 2.9 5.9 6.6 1-4.8 4.6 1.2 6.5-5.9-3.1L6.1 21l1.2-6.5-4.8-4.6 6.6-1Z"/>
@@ -55,7 +90,15 @@ footer{border-top:1px solid var(--line);margin:46px 0 0;padding:24px 0 36px;colo
 <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
 </defs></svg>
 <div id="home"><header><nav class="wrap"><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#daff50"/><path d="M24 4 8 23h11l-3 13 16-20H21Z" fill="#101115"/></svg><span>Volt<span>Lab</span></span></div>
-<div class="tools"><label class="search"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Rechercher…" aria-label="Rechercher un labo"></label><span class="status">early 0.1.2</span></div></nav></header>
+<div class="tools"><label class="search"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Rechercher…" aria-label="Rechercher un labo"></label><div class="release"><span class="status"></span><button id="notesBtn" aria-label="Notes de mise à jour" aria-haspopup="dialog" aria-controls="notes" title="Notes de mise à jour"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg><span>Patch notes</span></button></div></div></nav></header><dialog id="notes" aria-labelledby="notesTitle">
+<div class="top"><h2 id="notesTitle">Notes de mise à jour</h2><button id="closeNotes" aria-label="Fermer les notes" autofocus><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<div id="history">
+<section><code>early 0.2.0</code><h3>Thème automatique et historique</h3><p>VoltLab suit le mode clair ou sombre de ton appareil, même quand tu le modifies en cours de session. Retrouve les nouveautés de chaque version à côté du numéro de version.</p></section>
+<section><code>early 0.1.2</code><h3>Un catalogue plus court</h3><p>Les montages de piles 01, 02 et 04 quittent le catalogue. L’accueil affiche désormais la version de VoltLab et les quatre labos restants.</p></section>
+<section><code>early 0.1.1</code><h3>Passer d’un labo à l’autre</h3><p>Le bouton « Tous les labos » regroupe les simulations par chapitre. Les flèches permettent de changer de labo sans repasser par l’accueil.</p></section>
+<section><code>early 0.1.0</code><h3>Première version en ligne</h3><p>Les chapitres 5 et 6 arrivent sur GitHub Pages avec la recherche, les filtres, les favoris et le plein écran.</p></section>
+<section><code>Prototype local</code><h3>Les débuts de VoltLab</h3><p>Une première page réunit quatre expériences sur les piles et les accumulateurs dans un fichier utilisable hors ligne.</p></section>
+</div></dialog>
 <main class="wrap"><div class="hero"><div class="mono">Électrotechnique 1</div><h1>Mes laboratoires<span>.</span></h1><p id="summary"></p>
 <svg class="scope" viewBox="0 0 550 240" aria-hidden="true"><defs><pattern id="squares" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#ffffff23"/></pattern></defs><rect width="550" height="240" fill="url(#squares)"/><path d="M0 120H550M270 0V240" stroke="#c5d0ba66" stroke-dasharray="3 5"/><g id="wave" fill="none" stroke="#daff50"></g></svg></div>
 <div class="controls"><div class="filters" id="filters"></div><span class="total" id="total" aria-live="polite"></span></div>
@@ -82,6 +125,12 @@ let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('volt-fav')||'
 let active='all',scrollPos=0;
 const icon=id=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#'+id+'"/></svg>';
 const chapters=[...new Set(labs.map(l=>l.chapter))].sort((a,b)=>a-b);
+
+document.querySelector('.status').textContent=document.querySelector('#history code').textContent;
+const notes=$('notes');
+$('notesBtn').onclick=()=>{notes.showModal();notes.scrollTop=0};
+$('closeNotes').onclick=()=>notes.close();
+notes.onclick=e=>{if(e.target===notes){const b=notes.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)notes.close()}};
 $('summary').textContent='Bienvenue sur VoltLab '+document.querySelector('.status').textContent+' ! '+labs.length+' laboratoires · '+chapters.length+' chapitres';
 for(const [key,label] of [['all','Tous'],...chapters.map(c=>[c,'Chapitre '+c]),['fav','Favoris']]){
 const btn=document.createElement('button');btn.innerHTML=(key==='fav'?icon('star'):'')+label;btn.setAttribute('aria-label',label);btn.onclick=()=>{active=key;render()};btn.key=key;$('filters').append(btn)}
@@ -119,7 +168,7 @@ for(const chapter of chapters){
 $('browse').onclick=()=>{picker.showModal();picker.querySelector('[aria-current]').focus()};
 $('dismiss').onclick=()=>picker.close();
 picker.onclick=e=>{if(e.target===picker){const r=picker.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close()}};
-function route(){
+function route(){if(notes.open)notes.close();
 if(picker.open)picker.close();
 const index=entries.findIndex(e=>e.key===location.hash.slice(1)),entry=entries[index];
 if(!$('home').hidden)scrollPos=scrollY;
